@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Kishore Net Center | Printing, Stationery & Online Services</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Info Bar -->
+  <div class="bg-blue-950 text-blue-100 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <span><i class="fa-solid fa-clock mr-1.5 text-amber-400"></i> Mon – Sat: 8:30 AM – 9:30 PM | Sun: 9:00 AM – 2:00 PM</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919948512752" class="hover:text-white"><i class="fa-solid fa-phone mr-1 text-emerald-400"></i> +91 9948512752</a>
+        <a href="https://wa.me/919948512752" target="_blank" class="hover:text-white"><i class="fa-brands fa-whatsapp mr-1 text-emerald-400"></i> WhatsApp Print</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center font-bold text-lg shadow">
+          RK
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Ravi Kishore Net Center</h1>
+          <p class="text-[11px] text-slate-500">Print • Stationery • Online Applications</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#printing" class="hover:text-blue-700 transition">Printing & Binding</a>
+        <a href="#online-services" class="hover:text-blue-700 transition">Govt & Job Portals</a>
+        <a href="#stationery" class="hover:text-blue-700 transition">Stationery & Ink</a>
+        <a href="#recharge" class="hover:text-blue-700 transition">Recharges</a>
+        <a href="#whatsapp-order" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-semibold transition shadow-sm">
+          <i class="fa-brands fa-whatsapp mr-1.5"></i> Send File to Print
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#printing" class="block py-2 text-slate-700 hover:text-blue-700">Printing & Binding</a>
+      <a href="#online-services" class="block py-2 text-slate-700 hover:text-blue-700">Govt & Job Portals</a>
+      <a href="#stationery" class="block py-2 text-slate-700 hover:text-blue-700">Stationery & Ink</a>
+      <a href="#recharge" class="block py-2 text-slate-700 hover:text-blue-700">Recharges</a>
+      <a href="#whatsapp-order" class="block py-2 text-emerald-600 font-semibold">Send File on WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 bg-blue-800/80 border border-blue-600/50 text-blue-100 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <i class="fa-solid fa-bolt text-amber-400"></i> Fast Walk-In & WhatsApp Print Service
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Your One-Stop Hub for <span class="text-amber-400">Printing, Stationery</span> & Online Applications
+        </h2>
+        <p class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+          From A4 & Legal Color Xerox, Lamination, Spiral Binding, and Cartridge Refilling to New PAN Cards, Passports, and Police / Defence Job Applications—done quickly and accurately.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#whatsapp-order" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Order Print via WhatsApp
+          </a>
+          <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-amber-400"></i> Visit Shop
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Card -->
+      <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-4">
+        <h3 class="font-bold text-lg text-amber-300 border-b border-white/15 pb-3">Available Every Day</h3>
+        <ul class="space-y-3 text-sm text-blue-50">
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+            <span><strong>A4 & Legal Xerox:</strong> High-speed B&W and crisp Color printing</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+            <span><strong>Job Applications:</strong> Constable, SI, Indian Navy & Govt Exams</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+            <span><strong>Citizen Services:</strong> New PAN Card Entry & Passport Applications</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+            <span><strong>Finishing & Supplies:</strong> Lamination, Spiral Binding, ID Cards, Cartridges & Refilling</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+ <!-- 1. Printing, Binding & Document Finishing -->
+  <section id="printing" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="text-blue-700 font-semibold text-sm uppercase tracking-wider">Print & Finishing</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Xerox, Color Printing & Binding Services</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="service-card card-blue bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="icon-box w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-print"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">A4 & Legal Xerox (B&W / Color)</h3>
+        <p class="text-sm text-slate-600 mt-2">Sharp single-side and double-side photocopies and digital prints on A4, Legal, and Bond papers.</p>
+      </div>
+
+      <div class="service-card card-emerald bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="icon-box w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">WhatsApp & Email Printing</h3>
+        <p class="text-sm text-slate-600 mt-2">Send your PDFs, resumes, tickets, or documents directly on WhatsApp and pick them up without waiting.</p>
+      </div>
+
+      <div class="service-card card-amber bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="icon-box w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">Lamination & PVC Card Printing</h3>
+        <p class="text-sm text-slate-600 mt-2">Protect certificates, mark sheets, and documents with thermal lamination, plus durable ID & smart card printing.</p>
+      </div>
+
+      <div class="service-card card-purple bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="icon-box w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">Spiral Binding</h3>
+        <p class="text-sm text-slate-600 mt-2">Neat spiral binding with clear front covers for college project reports, study materials, and office records.</p>
+      </div>
+
+      <div class="service-card card-rose bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="icon-box w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-image"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900">Photo Printing</h3>
+        <p class="text-sm text-slate-600 mt-2">Instant passport-size photos for exam applications and high-gloss photo prints on premium photo paper.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Govt & Job Applications -->
+  <section id="online-services" class="py-16 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-blue-700 font-semibold text-sm uppercase tracking-wider">Online Portal Assistance</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Government IDs & Defence / Police Applications</h2>
+        <p class="text-slate-600 text-sm mt-2">Accurate form filling, photo/signature resizing, document scanning, and acknowledgement printouts.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="service-card card-indigo bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="icon-box w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+            <h3 class="font-bold text-lg">Police & Defence Jobs</h3>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Complete online application filing for uniformed services and competitive exams:</p>
+          <ul class="text-sm space-y-2 text-slate-700 font-medium">
+            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>Police Constable Applications</li>
+            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>Sub-Inspector (SI) Applications</li>
+            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>Indian Navy & Defence Recruitment</li>
+            <li><i class="fa-solid fa-angle-right text-indigo-600 mr-2"></i>Hall Tickets & Admit Card Downloads</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-amber bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="icon-box w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-id-card"></i></span>
+            <h3 class="font-bold text-lg">New PAN Card Entry</h3>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Hassle-free PAN services for individuals and students:</p>
+          <ul class="text-sm space-y-2 text-slate-700 font-medium">
+            <li><i class="fa-solid fa-angle-right text-amber-600 mr-2"></i>New PAN Card Application Entry</li>
+            <li><i class="fa-solid fa-angle-right text-amber-600 mr-2"></i>Document Scanning & Photo Upload</li>
+            <li><i class="fa-solid fa-angle-right text-amber-600 mr-2"></i>e-PAN Download & Card Printout</li>
+          </ul>
+        </div>
+
+        <div class="service-card card-sky bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="icon-box w-10 h-10 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center"><i class="fa-solid fa-passport"></i></span>
+            <h3 class="font-bold text-lg">Passport Application</h3>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">End-to-end online form assistance for Passport Seva:</p>
+          <ul class="text-sm space-y-2 text-slate-700 font-medium">
+            <li><i class="fa-solid fa-angle-right text-sky-600 mr-2"></i>Fresh & Renewal Passport Forms</li>
+            <li><i class="fa-solid fa-angle-right text-sky-600 mr-2"></i>PSK Appointment Slot Booking</li>
+            <li><i class="fa-solid fa-angle-right text-sky-600 mr-2"></i>Application Receipt Printing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Stationery, Printer Supplies & Recharges -->
+  <section id="stationery" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-3 gap-8">
+      
+      <!-- Stationery & Paper Store -->
+      <div class="lg:col-span-2 bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-blue-700 font-semibold text-xs uppercase tracking-wider">Retail Store</span>
+        <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-6">Stationery, Papers & Printer Consumables</h3>
+        
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-box-open text-blue-600 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">A4 & Legal Paper Bundles</p>
+              <p class="text-xs text-slate-500">Full reams for office & home printers</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-file-lines text-blue-600 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">Bond Papers & Photo Papers</p>
+              <p class="text-xs text-slate-500">Certificate sheets & glossy photo packs</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-folder-open text-amber-600 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">Files, Books & Pens</p>
+              <p class="text-xs text-slate-500">Office files, notebooks, ball & gel pens</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-droplet text-cyan-600 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">Printer Ink Bottles</p>
+              <p class="text-xs text-slate-500">Black, Cyan, Magenta & Yellow ink tanks</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-microchip text-slate-700 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">Printer Cartridges</p>
+              <p class="text-xs text-slate-500">Compatible & original toner/ink cartridges</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <i class="fa-solid fa-fill-drip text-emerald-600 text-lg w-6 text-center"></i>
+            <div>
+              <p class="font-bold text-slate-900">Cartridge Refilling</p>
+              <p class="text-xs text-slate-500">Clean, quick laser & inkjet cartridge refills</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recharges Card -->
+      <div id="recharge" class="bg-gradient-to-b from-slate-900 to-slate-800 text-white p-7 rounded-2xl shadow-md flex flex-col justify-between">
+        <div>
+          <span class="text-amber-400 font-semibold text-xs uppercase tracking-wider">Instant Top-Up</span>
+          <h3 class="text-2xl font-bold mt-1 mb-4">Mobile & TV Balance Recharges</h3>
+          <p class="text-sm text-slate-300 mb-6">Quick prepaid top-ups, data packs, and DTH / Cable TV recharges for all major operators.</p>
+          
+          <div class="space-y-4">
+            <div class="bg-white/10 p-4 rounded-xl flex items-center gap-4">
+              <i class="fa-solid fa-mobile-screen-button text-2xl text-emerald-400"></i>
+              <div>
+                <h4 class="font-bold text-sm">Mobile Balance & Data Packs</h4>
+                <p class="text-xs text-slate-300">Jio, Airtel, Vi, BSNL prepaid recharges</p>
+              </div>
+            </div>
+
+            <div class="bg-white/10 p-4 rounded-xl flex items-center gap-4">
+              <i class="fa-solid fa-tv text-2xl text-amber-400"></i>
+              <div>
+                <h4 class="font-bold text-sm">TV / DTH Balance Recharge</h4>
+                <p class="text-xs text-slate-300">Tata Play, Airtel Digital, Sun Direct, Dish TV</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:+919876543210" class="mt-8 block text-center bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl transition">
+          Call for Instant Recharge
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Interactive WhatsApp Print Order Builder -->
+  <section id="whatsapp-order" class="py-16 bg-emerald-950 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="bg-emerald-800 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full">Skip the Queue</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-3">Quick WhatsApp Print Request</h2>
+        <p class="text-emerald-200 text-sm mt-2">Select your print preferences below and open WhatsApp to attach and send your document directly.</p>
+      </div>
+
+      <form id="print-order-form" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Your Name</label>
+            <input type="text" id="cust-name" required placeholder="e.g. Suresh Kumar" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Paper Size</label>
+            <select id="paper-size" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+              <option value="A4">A4 Size</option>
+              <option value="Legal">Legal Size</option>
+              <option value="Bond Paper">Bond Paper</option>
+              <option value="Photo Paper">Photo Paper</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Print Color</label>
+            <select id="print-color" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+              <option value="Black & White">Black & White</option>
+              <option value="Color">Full Color</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Sides</label>
+            <select id="print-sides" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+              <option value="Single Side">Single Side</option>
+              <option value="Front & Back (Double Side)">Front & Back</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Copies</label>
+            <input type="number" id="print-copies" min="1" value="1" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Extra Finishing (Optional)</label>
+          <div class="flex flex-wrap gap-4 text-sm text-slate-700 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Spiral Binding" class="finishing-opt rounded text-emerald-600" /> Spiral Binding
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Lamination" class="finishing-opt rounded text-emerald-600" /> Lamination
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Card Printing" class="finishing-opt rounded text-emerald-600" /> Card Printing
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow transition flex items-center justify-center gap-2 text-base">
+          <i class="fa-brands fa-whatsapp text-xl"></i> Open WhatsApp & Attach File
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-white font-bold text-lg">Ravi Kishore Net Center</h3>
+        <p class="text-sm text-slate-400 mt-2">Trusted neighborhood center for printing, Xerox, stationery, cartridge refilling, and government online applications.</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Shop Address</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          <i class="fa-solid fa-location-dot text-amber-400 mr-2"></i>
+           Main Road, Opposite MRO Office,<br />
+          Nizampatnam / Nizampatnam, Andhra Pradesh – 522314
+        </p>
+        <a href="https://maps.google.com" target="_blank" class="inline-block mt-3 text-xs text-blue-400 hover:underline">
+          Open in Google Maps →
+        </a>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Contact & Timings</h4>
+        <p class="text-sm text-slate-400"><i class="fa-solid fa-phone text-emerald-400 mr-2"></i> +91 9948512752</p>
+        <p class="text-sm text-slate-400 mt-1"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> +91 9948512752</p>
+        <p class="text-sm text-slate-400 mt-1"><i class="fa-solid fa-clock text-amber-400 mr-2"></i> Mon – Sat: 8:30 AM – 8.00 PM</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      © 2026 Ravi Kishore Net Center. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
