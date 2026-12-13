@@ -1,96 +1,150 @@
-/* Base smooth hover reaction for all service cards */
-.service-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+/* Default Sidebar Theme (Dashboard - Purple-Magenta) */
+.portal-sidebar {
+  background: linear-gradient(180deg, #9d2b6b 0%, #6d286f 50%, #4a1d5e 100%);
+  transition: background 0.35s ease, transform 0.2s ease;
+}
+
+/* Xerox & Color Print - Emerald Green */
+.portal-sidebar.theme-printing {
+  background: linear-gradient(180deg, #047857 0%, #065f46 50%, #022c22 100%);
+}
+
+/* PVC Card & Lamination - Deep Cyan / Teal */
+.portal-sidebar.theme-pvc-lamination {
+  background: linear-gradient(180deg, #0e7490 0%, #155e75 50%, #083344 100%);
+}
+
+/* PAN & Passport - Royal Blue */
+.portal-sidebar.theme-pan-passport {
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 50%, #172554 100%);
+}
+
+/* Constable / SI / Navy - Crimson / Rose */
+.portal-sidebar.theme-job-portals {
+  background: linear-gradient(180deg, #be123c 0%, #9f1239 50%, #4c0519 100%);
+}
+
+/* Stationery & Bundles - Warm Amber / Brown */
+.portal-sidebar.theme-stationery {
+  background: linear-gradient(180deg, #b45309 0%, #92400e 50%, #451a03 100%);
+}
+
+/* Cartridge & Refilling - Indigo */
+.portal-sidebar.theme-cartridges {
+  background: linear-gradient(180deg, #4338ca 0%, #3730a3 50%, #1e1b4b 100%);
+}
+
+/* Mobile & TV Balance - Teal */
+.portal-sidebar.theme-recharges {
+  background: linear-gradient(180deg, #0f766e 0%, #115e59 50%, #042f2e 100%);
+}
+
+/* Bright Cyan Topbar */
+.portal-topbar {
+  background: linear-gradient(90deg, #67e8f9 0%, #22d3ee 100%);
+  border-bottom: 1px solid #06b6d4;
+}
+
+/* Sidebar active and hover states */
+.nav-item {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 #fbbf24;
+}
+
+/* Banner service cards interactive hover */
+.service-tile {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   cursor: pointer;
 }
 
-.service-card:hover {
-  transform: translateY(-6px);
+.service-tile:hover {
+  transform: translateY(-4px);
 }
 
-/* Smooth icon box fill on hover */
-.service-card .icon-box {
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.service-card:hover .icon-box {
-  transform: scale(1.08);
-}
-
-/* Blue Card (A4 & Legal Xerox) */
-.card-blue:hover {
-  border-color: #3b82f6;
+.tile-blue:hover {
+  border-color: #2563eb;
   background-color: #eff6ff;
-  box-shadow: 0 12px 24px -8px rgba(59, 130, 246, 0.25);
-}
-.card-blue:hover .icon-box {
-  background-color: #2563eb;
-  color: #ffffff;
+  box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.25);
 }
 
-/* Emerald Card (WhatsApp & Email Printing) */
-.card-emerald:hover {
-  border-color: #10b981;
-  background-color: #ecfdf5;
-  box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.25);
-}
-.card-emerald:hover .icon-box {
-  background-color: #059669;
-  color: #ffffff;
-}
-
-/* Amber Card (Lamination & PVC Card Printing) */
-.card-amber:hover {
-  border-color: #f59e0b;
+.tile-amber:hover {
+  border-color: #d97706;
   background-color: #fffbeb;
-  box-shadow: 0 12px 24px -8px rgba(245, 158, 11, 0.25);
-}
-.card-amber:hover .icon-box {
-  background-color: #d97706;
-  color: #ffffff;
+  box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.25);
 }
 
-/* Purple Card (Spiral Binding) */
-.card-purple:hover {
-  border-color: #a855f7;
-  background-color: #faf5ff;
-  box-shadow: 0 12px 24px -8px rgba(168, 85, 247, 0.25);
-}
-.card-purple:hover .icon-box {
-  background-color: #9333ea;
-  color: #ffffff;
+.tile-emerald:hover {
+  border-color: #059669;
+  background-color: #ecfdf5;
+  box-shadow: 0 10px 20px -6px rgba(5, 150, 105, 0.25);
 }
 
-/* Rose Card (Photo Printing) */
-.card-rose:hover {
-  border-color: #f43f5e;
-  background-color: #fff1f2;
-  box-shadow: 0 12px 24px -8px rgba(244, 63, 94, 0.25);
-}
-.card-rose:hover .icon-box {
-  background-color: #e11d48;
-  color: #ffffff;
+/* Table row hover highlight */
+#services-table-body tr {
+  transition: background-color 0.15s ease;
 }
 
-
-/* Indigo Card (Police & Defence Jobs) */
-.card-indigo:hover {
-  border-color: #6366f1;
-  background-color: #eef2ff;
-  box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.25);
-}
-.card-indigo:hover .icon-box {
-  background-color: #4f46e5;
-  color: #ffffff;
-}
-
-/* Sky Card (Passport Application) */
-.card-sky:hover {
-  border-color: #0ea5e9;
+#services-table-body tr:hover {
   background-color: #f0f9ff;
-  box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.25);
 }
-.card-sky:hover .icon-box {
-  background-color: #0284c7;
-  color: #ffffff;
+
+/* Smooth scrolling marquee for top ticker */
+@keyframes marquee {
+  0% { transform: translateX(15%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 22s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* About Section Highlight Boxes */
+.about-box {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  cursor: default;
+}
+
+.about-box:hover {
+  transform: translateY(-4px);
+}
+
+.about-blue:hover {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.22);
+}
+
+.about-emerald:hover {
+  border-color: #059669;
+  background-color: #ecfdf5;
+  box-shadow: 0 10px 20px -6px rgba(5, 150, 105, 0.22);
+}
+
+.about-amber:hover {
+  border-color: #d97706;
+  background-color: #fffbeb;
+  box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.22);
+}
+
+.about-purple:hover {
+  border-color: #7c3aed;
+  background-color: #f5f3ff;
+  box-shadow: 0 10px 20px -6px rgba(124, 58, 237, 0.22);
 }
