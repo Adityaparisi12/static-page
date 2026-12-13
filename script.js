@@ -1,5 +1,5 @@
 // Replace with your uncle's actual 10-digit WhatsApp number (keep 91 country code)
-const SHOP_WHATSAPP_NUMBER = "919876543210";
+const SHOP_WHATSAPP_NUMBER = "919948512752";
 
 // Complete list of Ravi Kishore Net Center services & products
 const SERVICES_DATA = [
