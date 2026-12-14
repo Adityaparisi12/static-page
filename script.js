@@ -83,8 +83,11 @@ const SERVICES_DATA = [
 ];
 
 const tableBody = document.getElementById("services-table-body");
+const cardsBody = document.getElementById("services-cards-body");
 const searchInput = document.getElementById("table-search");
 const navItems = document.querySelectorAll(".nav-item");
+const mobileChips = document.querySelectorAll(".mobile-chip");
+const mobileResetBtn = document.getElementById("mobile-reset-btn");
 const pageTitle = document.getElementById("current-page-title");
 const serviceSelect = document.getElementById("service-select");
 const sidebar = document.getElementById("sidebar");
@@ -119,11 +122,35 @@ function updateVisibleSections(tab) {
   if (aboutSection) {
     aboutSection.classList.toggle("hidden", !isDashboard);
   }
+  if (mobileResetBtn) {
+    mobileResetBtn.classList.toggle("hidden", isDashboard);
+  }
 }
 
-// Render rows in the table
-function renderTable(items) {
+// Keep desktop sidebar and mobile swipeable category chips in sync
+function syncActiveTabs(tab) {
+  navItems.forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+
+  mobileChips.forEach((chip) => {
+    const isActive = chip.dataset.tab === tab;
+    chip.classList.toggle("bg-slate-900", isActive);
+    chip.classList.toggle("text-white", isActive);
+    chip.classList.toggle("border-slate-900", isActive);
+    chip.classList.toggle("font-bold", isActive);
+
+    chip.classList.toggle("bg-slate-100", !isActive);
+    chip.classList.toggle("text-slate-700", !isActive);
+    chip.classList.toggle("border-slate-300", !isActive);
+    chip.classList.toggle("font-semibold", !isActive);
+  });
+}
+
+// Render BOTH Desktop Table and Mobile Service Cards
+function renderServices(items) {
   tableBody.innerHTML = "";
+  if (cardsBody) cardsBody.innerHTML = "";
 
   if (items.length === 0) {
     tableBody.innerHTML = `
@@ -131,11 +158,46 @@ function renderTable(items) {
         <td colspan="6" class="py-6 text-center text-slate-500">No matching service or item found.</td>
       </tr>
     `;
+    if (cardsBody) {
+      cardsBody.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">No matching service or item found.</div>`;
+    }
     return;
   }
 
   items.forEach((item, index) => {
+    const canOrderOnline =
+      item.category === "printing" ||
+      item.category === "pvc-lamination" ||
+      item.category === "recharges";
+    const waLink = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      "Hello Ravi Kishore Net Center, I need: " + item.name
+    )}`;
+
+    // 1. Desktop Table Row
     const tr = document.createElement("tr");
+    tr.className = "hover:bg-slate-50 transition";
+
+    const desktopActions = canOrderOnline
+      ? `
+        <td class="py-3 px-4 text-center">
+          <button onclick="selectServiceInForm('${item.name}')" title="Fill in Form" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-500 hover:bg-sky-600 text-white shadow-sm transition">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+        </td>
+        <td class="py-3 px-4 text-center">
+          <a href="${waLink}" target="_blank" title="Order on WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </td>
+      `
+      : `
+        <td colspan="2" class="py-3 px-4 text-center">
+          <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold px-3 py-1 rounded-full">
+            <i class="fa-solid fa-store"></i> Visit Shop in Person
+          </span>
+        </td>
+      `;
+
     tr.innerHTML = `
       <td class="py-3 px-4 font-semibold text-slate-600">${index + 1}</td>
       <td class="py-3 px-4 font-bold text-slate-900">${item.name}</td>
@@ -145,54 +207,99 @@ function renderTable(items) {
         </span>
       </td>
       <td class="py-3 px-4 text-slate-600 text-xs">${item.details}</td>
-      <td class="py-3 px-4 text-center">
-        <button onclick="selectServiceInForm('${item.name}')" title="Fill in Form" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-500 hover:bg-sky-600 text-white shadow-sm transition">
-          <i class="fa-solid fa-pen-to-square"></i>
-        </button>
-      </td>
-      <td class="py-3 px-4 text-center">
-        <a href="https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Ravi Kishore Net Center, I need: " + item.name)}" target="_blank" title="Order on WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-600 hover:bg-emerald-600 text-white shadow-sm transition">
-          <i class="fa-brands fa-whatsapp"></i>
-        </a>
-      </td>
+      ${desktopActions}
     `;
     tableBody.appendChild(tr);
+
+    // 2. Mobile Service Card
+    if (cardsBody) {
+      const card = document.createElement("div");
+      card.className = "p-4 bg-white space-y-2.5";
+
+      const mobileFooter = canOrderOnline
+        ? `
+          <div class="pt-1 flex items-center gap-2">
+            <a href="${waLink}" target="_blank" class="flex-1 bg-emerald-600 active:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Order
+            </a>
+            <button type="button" onclick="selectServiceInForm('${item.name}')" class="bg-slate-100 active:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-pen-to-square"></i> Fill Form
+            </button>
+          </div>
+        `
+        : `
+          <div class="pt-1 flex items-center justify-between gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 font-semibold px-2.5 py-1.5 rounded-lg">
+              <i class="fa-solid fa-store"></i> Visit Shop in Person
+            </span>
+            <a href="tel:+919948512752" class="text-slate-700 font-bold underline px-2 py-1">
+              Call to Enquire
+            </a>
+          </div>
+        `;
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-sm leading-snug">${index + 1}. ${item.name}</h3>
+          <span class="shrink-0 bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold px-2 py-0.5 rounded">
+            ${item.categoryLabel}
+          </span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">${item.details}</p>
+        ${mobileFooter}
+      `;
+      cardsBody.appendChild(card);
+    }
   });
 }
 
-// Auto-fill form when user clicks the blue action icon in table (keeps only the 2 dropdown options)
-window.selectServiceInForm = function (serviceName) {
-  updateVisibleSections("dashboard");
-  if (serviceName.toLowerCase().includes("whatsapp")) {
-    serviceSelect.value = "WhatsApp / Email Document Print";
+function selectTab(tab, labelText) {
+  syncActiveTabs(tab);
+  if (labelText) {
+    pageTitle.textContent = labelText;
+  }
+  setSidebarTheme(tab);
+  updateVisibleSections(tab);
+
+  if (tab === "dashboard") {
+    renderServices(SERVICES_DATA);
   } else {
+    const filtered = SERVICES_DATA.filter((s) => s.category === tab);
+    renderServices(filtered);
+  }
+}
+
+// Auto-fill form when user clicks Fill Form
+window.selectServiceInForm = function (serviceName) {
+  selectTab("dashboard", "Service Dashboard");
+  const lower = serviceName.toLowerCase();
+  if (lower.includes("whatsapp")) {
+    serviceSelect.value = "WhatsApp / Email Document Print";
+  } else if (lower.includes("xerox")) {
     serviceSelect.value = "A4 / Legal Xerox (B&W or Color)";
+  } else {
+    serviceSelect.value = "Other Service / Stationery";
   }
   document.getElementById("cust-name").focus();
   document.getElementById("order-workspace").scrollIntoView({ behavior: "smooth" });
 };
 
-// Sidebar category filtering + sidebar background color change
+// Desktop Sidebar Click
 navItems.forEach((btn) => {
   btn.addEventListener("click", () => {
-    navItems.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
     const tab = btn.dataset.tab;
-    pageTitle.textContent = btn.innerText.replace("HOT", "").trim();
-
-    setSidebarTheme(tab);
-    updateVisibleSections(tab);
-
-    if (tab === "dashboard") {
-      renderTable(SERVICES_DATA);
-    } else {
-      const filtered = SERVICES_DATA.filter((s) => s.category === tab);
-      renderTable(filtered);
-    }
-
-    // Close mobile sidebar after click
+    const label = btn.innerText.replace("HOT", "").trim();
+    selectTab(tab, label);
     sidebar.classList.add("-translate-x-full");
+  });
+});
+
+// Mobile Category Chips Click
+mobileChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const tab = chip.dataset.tab;
+    const label = tab === "dashboard" ? "Service Dashboard" : chip.innerText.trim();
+    selectTab(tab, label);
   });
 });
 
@@ -200,23 +307,22 @@ navItems.forEach((btn) => {
 document.querySelectorAll(".service-tile").forEach((tile) => {
   tile.addEventListener("click", () => {
     const cat = tile.dataset.category;
-    const filtered = SERVICES_DATA.filter((s) => s.category === cat);
-    renderTable(filtered);
+    selectTab(cat);
   });
 });
 
-// Show All button
-document.getElementById("reset-filter-btn").addEventListener("click", () => {
-  navItems.forEach((b) => b.classList.remove("active"));
-  navItems[0].classList.add("active");
-  pageTitle.textContent = "Service Dashboard";
+// Show All buttons (Desktop & Mobile)
+function resetAllFilters() {
   searchInput.value = "";
-  setSidebarTheme("dashboard");
-  updateVisibleSections("dashboard");
-  renderTable(SERVICES_DATA);
-});
+  selectTab("dashboard", "Service Dashboard");
+}
 
-// Live table search
+document.getElementById("reset-filter-btn").addEventListener("click", resetAllFilters);
+if (mobileResetBtn) {
+  mobileResetBtn.addEventListener("click", resetAllFilters);
+}
+
+// Live search (updates both mobile cards & desktop table)
 searchInput.addEventListener("input", (e) => {
   const q = e.target.value.toLowerCase();
   const filtered = SERVICES_DATA.filter(
@@ -225,7 +331,7 @@ searchInput.addEventListener("input", (e) => {
       s.details.toLowerCase().includes(q) ||
       s.categoryLabel.toLowerCase().includes(q)
   );
-  renderTable(filtered);
+  renderServices(filtered);
 });
 
 // Mobile sidebar toggle
@@ -258,7 +364,7 @@ document.getElementById("portal-request-form").addEventListener("submit", (e) =>
 });
 
 // Initial render
-renderTable(SERVICES_DATA);
+renderServices(SERVICES_DATA);
 
 // Automatic Open / Closed Status based on current time
 function updateShopStatus() {
