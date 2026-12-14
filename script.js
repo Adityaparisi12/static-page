@@ -88,6 +88,8 @@ const navItems = document.querySelectorAll(".nav-item");
 const pageTitle = document.getElementById("current-page-title");
 const serviceSelect = document.getElementById("service-select");
 const sidebar = document.getElementById("sidebar");
+const dashboardTopCard = document.getElementById("dashboard-top-card");
+const aboutSection = document.getElementById("about-section");
 
 const ALL_THEMES = [
   "theme-printing",
@@ -104,6 +106,18 @@ function setSidebarTheme(tab) {
   sidebar.classList.remove(...ALL_THEMES);
   if (tab && tab !== "dashboard") {
     sidebar.classList.add(`theme-${tab}`);
+  }
+}
+
+// Control visibility of Order Form and About section per tab
+function updateVisibleSections(tab) {
+  const isDashboard = tab === "dashboard";
+
+  if (dashboardTopCard) {
+    dashboardTopCard.classList.toggle("hidden", !isDashboard);
+  }
+  if (aboutSection) {
+    aboutSection.classList.toggle("hidden", !isDashboard);
   }
 }
 
@@ -148,6 +162,7 @@ function renderTable(items) {
 
 // Auto-fill form when user clicks the blue action icon in table (keeps only the 2 dropdown options)
 window.selectServiceInForm = function (serviceName) {
+  updateVisibleSections("dashboard");
   if (serviceName.toLowerCase().includes("whatsapp")) {
     serviceSelect.value = "WhatsApp / Email Document Print";
   } else {
@@ -167,6 +182,7 @@ navItems.forEach((btn) => {
     pageTitle.textContent = btn.innerText.replace("HOT", "").trim();
 
     setSidebarTheme(tab);
+    updateVisibleSections(tab);
 
     if (tab === "dashboard") {
       renderTable(SERVICES_DATA);
@@ -196,6 +212,7 @@ document.getElementById("reset-filter-btn").addEventListener("click", () => {
   pageTitle.textContent = "Service Dashboard";
   searchInput.value = "";
   setSidebarTheme("dashboard");
+  updateVisibleSections("dashboard");
   renderTable(SERVICES_DATA);
 });
 
@@ -242,7 +259,6 @@ document.getElementById("portal-request-form").addEventListener("submit", (e) =>
 
 // Initial render
 renderTable(SERVICES_DATA);
-
 
 // Automatic Open / Closed Status based on current time
 function updateShopStatus() {

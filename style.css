@@ -148,3 +148,23 @@
   background-color: #f5f3ff;
   box-shadow: 0 10px 20px -6px rgba(124, 58, 237, 0.22);
 }
+
+/* Clean styling for Google Translate dropdown in Topbar */
+/* Hide Google Translate top banner push-down */
+.goog-te-banner-frame.skiptranslate,
+.skiptranslate iframe {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+}
+
+/* Hide the extra Google Translate top bar push-down */
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+}

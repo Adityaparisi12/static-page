@@ -111,23 +111,34 @@
 
         <!-- Right Quick Action Badges -->
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Custom Styled Language Switcher (Matches WhatsApp Print Button) -->
+          <div class="notranslate inline-flex items-center bg-purple-800 text-white text-xs font-bold rounded-lg shadow overflow-hidden border border-purple-900">
+            <button type="button" onclick="changeLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-2 bg-amber-400 text-slate-950 transition">
+              EN
+            </button>
+            <button type="button" onclick="changeLanguage('te')" id="lang-te" class="lang-btn px-2.5 py-2 hover:bg-purple-700 transition">
+              తెలుగు
+            </button>
+            <button type="button" onclick="changeLanguage('hi')" id="lang-hi" class="lang-btn px-2.5 py-2 hover:bg-purple-700 transition">
+              हिन्दी
+            </button>
+          </div>
+
+          <!-- Hidden Google Translate Engine -->
+          <div id="google_translate_element" class="hidden"></div>
+
           <a href="https://wa.me/919948512752" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow flex items-center gap-1.5 transition">
             <i class="fa-brands fa-whatsapp text-sm"></i>
             <span class="hidden sm:inline">WhatsApp Print</span>
           </a>
 
-          <a href="tel:+919948512752" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-phone"></i>
-            <span class="hidden md:inline">+91 9948512752</span>
-          </a>
-
           <!-- Shop Owner Badge -->
-          <div class="hidden sm:flex items-center gap-2 bg-white/90 px-2.5 py-1 rounded-lg border border-cyan-300">
-            <div class="w-7 h-7 rounded-full bg-purple-800 text-white flex items-center justify-center text-xs font-bold">
+          <div class="flex items-center gap-1.5 sm:gap-2 bg-white/90 px-2 sm:px-2.5 py-1 rounded-lg border border-cyan-300 shrink-0">
+            <div class="hidden sm:flex w-7 h-7 rounded-full bg-purple-800 text-white items-center justify-center text-xs font-bold">
               RK
             </div>
             <div class="leading-tight">
-              <p class="text-xs font-bold text-slate-900">Ravi Kishore</p>
+              <p class="text-[11px] sm:text-xs font-bold text-slate-900">Ravi Kishore</p>
               <p id="shop-status" class="text-[10px] text-emerald-700 font-semibold">Center Open</p>
             </div>
           </div>
@@ -137,7 +148,7 @@
       <!-- Workspace Body -->
       <main class="p-4 sm:p-6 space-y-6 flex-1">
         <!-- Breadcrumb & Action Tabs -->
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div id="dashboard-top-card" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div class="flex items-center gap-2 text-sm">
               <span id="current-page-title" class="font-bold text-slate-800 text-base">Service Dashboard</span>
@@ -178,8 +189,13 @@
                     Select Service / Item <span class="text-red-600">*</span>
                   </label>
                   <select id="service-select" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600 bg-slate-50">
-                    <option value="A4 / Legal Xerox (B&W or Color)">A4 / Legal Xerox (B&W or Color)</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">Select a Service</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">A4  Xerox (Black & White)</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">A4  Xerox (Color)</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">Legal  Xerox (Black & White)</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">Legal  Xerox (Color)</option>
                     <option value="WhatsApp / Email Document Print">WhatsApp / Email Document Print</option>
+                    <option value="A4 / Legal Xerox (B&W or Color)">Other</option>
                   </select>
                 </div>
 
@@ -311,7 +327,7 @@
       </main>
 
      <!-- About Ravi Kishore Net Center (Portal Banner Style) -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <section id="about-section" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <!-- Top Portal Strip Header -->
           <div class="bg-gradient-to-r from-purple-900 via-purple-800 to-indigo-900 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -384,17 +400,51 @@
         </section>
 
       <!-- Compact Footer -->
-      <!-- Compact Footer -->
       <footer class="bg-white border-t border-slate-200 px-6 py-3 text-xs text-slate-500 flex flex-wrap justify-between items-center gap-2">
         <span>© 2026 <strong>Ravi Kishore Net Center</strong>. All Rights Reserved.</span>
         <span>
-          Address: Nizamatnam, Opposite MRO Office | 
-          Email: <a href="mailto:ravikishorenetcenter@gmail.com" class="text-blue-700 hover:underline font-medium">ravikishorenetshop@gmail.com</a> | 
+          Address: Nizampatnam, Opposite MRO Office | 
+          Email: <a href="mailto:ravikishorenetshop@gmail.com" class="text-blue-700 hover:underline font-medium">ravikishorenetshop@gmail.com</a> | 
           Ph: +91 9948512752
         </span>
       </footer>
+    </div>
+  </div>
 
   <!-- Custom JS -->
   <script src="script.js"></script>
-</body>
-</html>
+
+  <!-- Google Translate (English, Telugu, Hindi) -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          includedLanguages: "en,te,hi",
+          autoDisplay: false
+        },
+        "google_translate_element"
+      );
+    }
+
+    function changeLanguage(langCode) {
+      // Highlight the active language button
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.remove("bg-amber-400", "text-slate-950");
+        btn.classList.add("hover:bg-purple-700");
+      });
+      const activeBtn = document.getElementById("lang-" + langCode);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-amber-400", "text-slate-950");
+        activeBtn.classList.remove("hover:bg-purple-700");
+      }
+
+      // Trigger Google Translate
+      const selectEl = document.querySelector(".goog-te-combo");
+      if (selectEl) {
+        selectEl.value = langCode;
+        selectEl.dispatchEvent(new Event("change"));
+      }
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
